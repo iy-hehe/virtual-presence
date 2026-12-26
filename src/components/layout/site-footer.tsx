@@ -1,77 +1,52 @@
-import { navLinks } from "@/components/layout/nav-links";
-import { BrandMark } from "@/components/shared/brand-mark";
+import { Container } from "@/components/layout/container";
+import { navItems } from "@/components/layout/nav-items";
 
-const principles = [
-  "Izin kamera eksplisit",
-  "Biometrik tidak disimpan di browser",
-  "Verifikasi diperiksa oleh sistem",
-];
-
-function SiteFooter() {
+export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-forest">
-      <div className="mx-auto w-full max-w-6xl px-6 py-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-12">
-          <div>
-            <div className="flex items-center gap-3">
-              <BrandMark className="size-8 rounded-md" />
-              <p className="font-display text-sm font-semibold text-ivory">
-                Monitoring SP
-              </p>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-leaf-mist">
-              Presensi staf SP dengan verifikasi identitas wajah. Status
-              kehadiran mengikuti hasil pemeriksaan sistem, bukan tebakan
-              aplikasi.
+    <footer className="border-t border-white/10 bg-night">
+      <Container className="py-12 xl:py-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <p className="text-[32px] leading-[1.18] font-medium tracking-[-0.03em] text-white">
+              Monitoring <span className="text-teal">SPPG.</span>
+            </p>
+            <p className="mt-4 max-w-md text-[16px] leading-[1.5] text-white/70">
+              Platform pemantauan operasional SPPG. Modul pertama mencatat
+              presensi staf dengan verifikasi wajah, dan status kehadiran
+              mengikuti keputusan backend.
             </p>
           </div>
 
-          <nav aria-labelledby="footer-halaman">
-            <h2
-              id="footer-halaman"
-              className="text-[10px] font-semibold uppercase tracking-[0.18em] text-leaf"
-            >
-              Halaman
-            </h2>
-            <ul className="mt-4 space-y-2.5">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-leaf-mist transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-leaf">
-              Prinsip
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-leaf-mist">
-              {principles.map((principle) => (
-                <li key={principle} className="flex items-start gap-2.5">
-                  <span
-                    aria-hidden
-                    className="mt-[7px] size-1.5 shrink-0 rounded-full bg-leaf/70"
-                  />
-                  {principle}
-                </li>
-              ))}
-            </ul>
+          <div className="lg:col-span-7 lg:justify-self-end">
+            <nav aria-label="Navigasi footer">
+              <ul className="flex flex-wrap gap-x-6 gap-y-1 lg:justify-end">
+                {navItems.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-[16px] leading-[1.6] text-white/75 transition-colors duration-200 hover:text-white active:text-white"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-leaf-mist sm:flex-row sm:items-center sm:justify-between">
-          <p>© Monitoring SP</p>
-          <p>Dibangun untuk operasional SP.</p>
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[16px] leading-[1.34] text-white/65">
+            © 2026 Monitoring SPPG.
+          </p>
+          <a
+            href="#top"
+            className="inline-flex min-h-11 items-center self-start rounded-md text-[16px] leading-[1.6] text-white/75 transition-colors duration-200 hover:text-white active:text-white sm:self-auto"
+          >
+            Kembali ke atas
+          </a>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }
-
-export { SiteFooter };

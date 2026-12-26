@@ -1,36 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
 
 import "./globals.css";
 
-import { MotionProvider } from "@/components/motion/motion-provider";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Monitoring SP",
+  title: {
+    default: "Monitoring SPPG",
+    template: "%s | Monitoring SPPG",
+  },
   description:
-    "Platform presensi dan monitoring operasional SP dengan verifikasi identitas berbasis wajah. Status kehadiran mengikuti hasil pemeriksaan sistem, bukan tebakan aplikasi.",
+    "Platform pemantauan operasional SPPG. Modul pertama mencatat presensi staf dengan verifikasi wajah, dan status kehadiran mengikuti keputusan backend.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="id"
-      className={`${inter.variable} ${manrope.variable} h-full scroll-smooth motion-reduce:scroll-auto`}
-    >
-      <body className="flex min-h-full flex-col bg-background text-foreground antialiased">
-        <MotionProvider>{children}</MotionProvider>
+    <html lang="id" className="h-full scroll-smooth motion-reduce:scroll-auto">
+      <body className="flex min-h-full flex-col bg-night text-white antialiased">
+        <div id="top" aria-hidden="true" />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:inline-flex focus:min-h-12 focus:items-center focus:rounded-md focus:bg-teal focus:px-4 focus:text-[16.5px] focus:leading-[1.6] focus:text-night"
+        >
+          Lewati ke konten utama
+        </a>
+        {children}
       </body>
     </html>
   );
