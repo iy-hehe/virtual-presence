@@ -75,7 +75,6 @@ export function SiteMobileMenu() {
     closeMenu(false);
     const target = document.querySelector<HTMLElement>(href);
     if (target) {
-      target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
     }
   };
@@ -89,8 +88,12 @@ export function SiteMobileMenu() {
         aria-label="Buka menu navigasi"
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="inline-flex min-h-12 items-center rounded-md bg-overlay px-4 text-[16px] leading-[1.34] font-medium text-white transition-colors duration-200 hover:bg-white/20 active:bg-white/25"
+        className="inline-flex min-h-12 items-center gap-2.5 rounded-[56px] border border-line-strong bg-white px-4 text-[15px] leading-none font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-surface active:bg-surface"
       >
+        <span aria-hidden="true" className="flex w-4 flex-col gap-[5px]">
+          <span className="block h-px w-full bg-current" />
+          <span className="block h-px w-full bg-current" />
+        </span>
         Menu
       </button>
 
@@ -99,33 +102,33 @@ export function SiteMobileMenu() {
         aria-labelledby="mobile-menu-title"
         onClick={handleBackdropClick}
         onKeyDown={handleDialogKeyDown}
-        className="site-nav-dialog fixed inset-0 z-50 m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-white"
+        className="site-nav-dialog fixed inset-0 z-50 m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-ink"
       >
-        <div className="ml-auto flex h-full w-[min(92vw,26rem)] flex-col overflow-y-auto bg-night px-6 py-6 sm:px-8">
-          <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-6">
+        <div className="ml-auto flex h-full w-[min(92vw,25rem)] flex-col overflow-y-auto bg-white px-5 py-5 sm:px-8 sm:py-6">
+          <div className="flex items-center justify-between gap-4 border-b border-line pb-5">
             <p
               id="mobile-menu-title"
-              className="text-[20px] leading-[1.3] font-medium text-white"
+              className="text-[20px] leading-[1.3] font-semibold tracking-[-0.02em] text-ink"
             >
               Menu
             </p>
             <button
               type="button"
               onClick={() => closeMenu(true)}
-              className="inline-flex min-h-11 items-center rounded-md bg-overlay px-4 text-[16px] leading-[1.34] font-medium text-white transition-colors duration-200 hover:bg-white/20 active:bg-white/25"
+              className="inline-flex min-h-12 items-center rounded-[56px] border border-line-strong bg-white px-4 text-[15px] leading-none font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-surface active:bg-surface"
             >
               Tutup
             </button>
           </div>
 
-          <nav aria-label="Navigasi seluler" className="mt-8">
-            <ul className="space-y-3">
+          <nav aria-label="Navigasi seluler" className="mt-4">
+            <ul>
               {navItems.map((item) => (
-                <li key={item.href}>
+                <li key={item.href} className="border-b border-line">
                   <a
                     href={item.href}
                     onClick={() => handleMenuLink(item.href)}
-                    className="flex min-h-14 items-center rounded-md bg-overlay px-5 text-[20px] leading-[1.3] font-medium text-white transition-colors duration-200 hover:bg-white/20 hover:text-teal active:text-teal"
+                    className="flex min-h-16 items-center justify-between gap-4 py-3 text-[20px] leading-[1.3] font-medium tracking-[-0.02em] text-ink underline decoration-transparent underline-offset-[6px] transition-colors duration-200 hover:decoration-ink"
                   >
                     {item.label}
                   </a>
@@ -133,11 +136,6 @@ export function SiteMobileMenu() {
               ))}
             </ul>
           </nav>
-
-          <p className="mt-auto border-t border-white/10 pt-6 text-[16px] leading-[1.34] text-white/65">
-            Modul pertama mencatat presensi staf dengan verifikasi wajah.
-            Keputusan kehadiran mengikuti backend.
-          </p>
         </div>
       </dialog>
     </>

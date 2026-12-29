@@ -101,6 +101,34 @@ Monitoring SPPG must maintain its established visual identity:
 
 The interface should feel professional, reliable, modern, and approachable.
 
+### Bahasa Antarmuka / UI Copy (CRITICAL)
+
+Semua teks yang dilihat pengguna (landing page, tombol, label status, form, FAQ, pesan error, metadata) ditulis dalam Bahasa Indonesia sehari-hari. Tulis apa yang dialami staf SPPG, bukan cara sistem dibangun. Istilah teknis hanya boleh ada di kode, nama file, komentar internal, dan dokumen engineering; jangan sampai bocor ke UI.
+
+Aturan:
+
+- Sebut pengguna sebagai "Anda" atau "staf". Hindari "pengguna", "aktor", "entitas", atau "end user".
+- Pakai kata kerja biasa: "memeriksa", "mencatat", "mengirim", "menyimpan", "menghapus", "menampilkan". Hindari kata benda abstrak yang terdengar resmi seperti "verifikasi", "autentikasi", "implementasi", "integrasi", "otomatisasi", "transformasi", dan "biometrik".
+- Di teks UI, sebut pihak yang memeriksa dan memutuskan sebagai "sistem", walaupun di kode dan dokumen ini disebut backend. Jangan tampilkan istilah "backend", "server", "API", "endpoint", "payload", "request", "response", "database", "query", "state", atau nama library/framework di UI.
+- Sebut "data wajah" atau "foto wajah", bukan "biometrik", "data biometrik", atau "templat biometrik".
+- Untuk penyimpanan, tulis "di browser" atau "di perangkat ini", bukan "localStorage", "sessionStorage", "cookie", "cache", atau "memori browser", kecuali memang perlu menyebut nama teknis untuk menjelaskan cara menghapus data.
+- Gunakan istilah pekerjaan sehari-hari: "kamera", "izin kamera", "foto", "wajah", "kehadiran", "hadir", "terlambat", "izin", "cuti". Ganti "face enrollment" menjadi "pendaftaran wajah", "facial recognition" menjadi "pencocokan wajah", dan "verification" menjadi "pemeriksaan".
+- Label status harus langsung dimengerti staf, misalnya "Sedang diperiksa", "Sudah tercatat", "Belum tercatat", atau "Perlu diulang". Hindari "diproses backend", "status verifikasi", "pending", atau "rejected".
+- Pesan error menjelaskan apa yang terjadi dan apa yang bisa dilakukan berikutnya dengan kalimat biasa. Jangan bocorkan kode HTTP, stack trace, nama field, token, atau detail teknis.
+- Jangan pakai nada pemasaran AI: "solusi cerdas", "berbasis AI", "seamless", "terdepan", "revolusioner", "mengubah cara kerja", atau "transformasi digital". Sebut fungsi konkretnya.
+- Jangan memakai tanda pisah panjang (em dash) di teks UI.
+- Sebelum menulis atau mengubah UI copy, baca `.opencode/skills/antislop/SKILL.md` dan `.opencode/skills/antislop-copywriting/SKILL.md`.
+
+Contoh penggantian:
+
+| Jangan tampil di UI                                                    | Tulis di UI                                    |
+| ---------------------------------------------------------------------- | ---------------------------------------------- |
+| Backend memverifikasi identitas wajah                                  | Sistem mencocokkan foto wajah dengan data staf |
+| Templat biometrik tidak disimpan di localStorage maupun sessionStorage | Foto dan data wajah tidak disimpan di browser  |
+| Gambar dikirim ke endpoint backend                                     | Foto dikirim ke sistem Monitoring SPPG         |
+| Verifikasi gagal, silakan ulangi                                       | Wajah belum cocok. Coba ambil foto lagi        |
+| Status kehadiran: pending                                              | Kehadiran: sedang diperiksa                    |
+
 ---
 
 ## 4. Next.js Architecture
@@ -132,6 +160,7 @@ Keep client-side components isolated and focused.
 Follow Next.js App Router conventions.
 
 Use appropriate:
+
 - layouts
 - pages
 - loading states
@@ -437,41 +466,41 @@ Suggested:
 
 src/
 ├── app/
-│   ├── (auth)/
-│   ├── (dashboard)/
-│   ├── api/
-│   └── layout.tsx
+│ ├── (auth)/
+│ ├── (dashboard)/
+│ ├── api/
+│ └── layout.tsx
 │
 ├── components/
-│   ├── ui/
-│   ├── shared/
-│   └── layout/
+│ ├── ui/
+│ ├── shared/
+│ └── layout/
 │
 ├── features/
-│   ├── face-enrollment/
-│   │   ├── components/
-│   │   ├── hooks/
-│   │   ├── services/
-│   │   ├── schemas/
-│   │   └── types.ts
-│   │
-│   ├── attendance/
-│   │   ├── components/
-│   │   ├── queries.ts
-│   │   ├── mutations.ts
-│   │   └── types.ts
-│   │
-│   └── users/
+│ ├── face-enrollment/
+│ │ ├── components/
+│ │ ├── hooks/
+│ │ ├── services/
+│ │ ├── schemas/
+│ │ └── types.ts
+│ │
+│ ├── attendance/
+│ │ ├── components/
+│ │ ├── queries.ts
+│ │ ├── mutations.ts
+│ │ └── types.ts
+│ │
+│ └── users/
 │
 ├── hooks/
 ├── lib/
-│   ├── axios.ts          # shared Axios instance + interceptors
-│   └── env.ts            # validated environment variables
+│ ├── axios.ts # shared Axios instance + interceptors
+│ └── env.ts # validated environment variables
 ├── services/
-│   ├── http/
-│   │   ├── client.ts     # optional Axios factory/configuration
-│   │   └── errors.ts     # normalized ApiError mapping
-│   └── ...
+│ ├── http/
+│ │ ├── client.ts # optional Axios factory/configuration
+│ │ └── errors.ts # normalized ApiError mapping
+│ └── ...
 ├── schemas/
 ├── types/
 └── constants/
@@ -552,7 +581,7 @@ Handle:
 
 Normalize API failures through the shared Axios error interceptor into a typed `ApiError`, then map them to understandable user-facing messages. Do not expose raw stack traces, internal URLs, or backend internals.
 
-Show understandable user-facing messages.
+Show understandable user-facing messages that follow the Bahasa Antarmuka rules in Section 3. Do not expose technical terms such as backend, endpoint, token, localStorage, or sessionStorage in the UI.
 
 Never silently swallow errors.
 
@@ -611,6 +640,7 @@ For every task:
 - Verify camera lifecycle for camera-related changes.
 - Verify responsive layouts for UI-related changes.
 - Verify Axios error normalization, request cancellation, and loading/error states for API-related changes.
+- Read every visible string against the Bahasa Antarmuka rules in Section 3: plain Bahasa Indonesia, no terms like backend, biometrik, localStorage, sessionStorage, endpoint, token, or API.
 - Confirm no secrets, tokens, or biometric payloads are logged or persisted in browser storage.
 
 ### Step 5: Report
@@ -645,12 +675,16 @@ Never claim tests passed without actually running them.
 14. Never claim successful verification without evidence.
 15. Ask for clarification when API contracts or business rules are missing.
 16. Never build or generate code from an ambiguous request. Ask clarifying questions first and wait for the answer.
+17. All user-facing copy follows the Bahasa Antarmuka rules in Section 3; technical terms stay in code and engineering docs only.
 
 **Build Monitoring SPPG as a reliable operational monitoring platform for SPPG, not merely a collection of dashboard pages.**
 
 <!-- antislop:start -->
+
 ## antislop
+
 For UI, copy, people, mobile layout, code comments, or a pixel clone from a reference, read these installed skill files directly (use these paths even if a same-named global skill exists):
+
 - Core filter, UI, copy, or code comments: `antislop`: `.opencode/skills/antislop/SKILL.md`
 - UI / visual: `antislop-ui`: `.opencode/skills/antislop-ui/SKILL.md`
 - Copy & text: `antislop-copywriting`: `.opencode/skills/antislop-copywriting/SKILL.md`

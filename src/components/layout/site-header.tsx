@@ -4,22 +4,23 @@ import { SiteMobileMenu } from "@/components/layout/site-mobile-menu";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-night">
-      <Container className="flex h-20 items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-line bg-white">
+      <Container className="flex h-[72px] items-center justify-between gap-5">
         <a
           href="#top"
-          className="inline-flex min-h-11 shrink-0 items-center rounded-md text-[20px] leading-none font-medium tracking-[-0.03em] text-white transition-colors duration-200 hover:text-teal active:text-teal"
+          aria-label="Monitoring SPPG, kembali ke awal"
+          className="inline-flex min-h-12 shrink-0 items-center rounded-full text-[17px] leading-none font-semibold tracking-[-0.03em] text-ink transition-colors duration-200 hover:text-muted sm:text-[19px]"
         >
           Monitoring SPPG
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden md:block">
-          <ul className="flex items-center gap-6 lg:gap-8">
+        <nav aria-label="Navigasi utama" className="hidden lg:block">
+          <ul className="flex items-center gap-4 xl:gap-6">
             {navItems.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-[16px] leading-[1.6] text-white/75 transition-colors duration-200 hover:text-white active:text-white"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-1 text-[15px] leading-[1.4] font-medium text-ink underline decoration-transparent underline-offset-[6px] transition-colors duration-200 hover:decoration-ink xl:px-1.5"
                 >
                   {item.label}
                 </a>
@@ -28,16 +29,8 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <a
-            href="#alur-presensi"
-            className="hidden h-12 items-center justify-center rounded-md bg-teal px-4 text-[16.5px] leading-[1.6] text-night transition-colors duration-200 hover:bg-teal-hover active:bg-teal-press lg:inline-flex"
-          >
-            Baca alur presensi
-          </a>
-          <div className="md:hidden">
-            <SiteMobileMenu />
-          </div>
+        <div className="lg:hidden">
+          <SiteMobileMenu />
         </div>
       </Container>
     </header>
