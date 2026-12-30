@@ -20,6 +20,10 @@
           "node",
           "/home/komikodok/.npm/_npx/9833c18b2d85bc59/node_modules/@playwright/mcp/cli.js"
         ]
+      },
+      "alyn": {
+        "type": "remote",
+        "url": "https://alyn.dev/mcp"
       }
     }
   }
